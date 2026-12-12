@@ -41,8 +41,7 @@ git tag -a v0.1.0 -m "dsh-model-menu-collapse 0.1.0"
 git push origin v0.1.0
 ```
 
-`CHANGELOG.md` 里那条 release 链接写的是 `https://github.com/YG/...`，把 `YG`
-换成你的用户名。
+`CHANGELOG.md` 里的 release 链接已指向 `nf102`；若迁移到别的账号，记得同步改。
 
 ## 3. 填仓库信息（GitHub 网页）
 

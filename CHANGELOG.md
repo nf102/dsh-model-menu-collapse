@@ -22,4 +22,4 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   (streaming assistant text).
 - Behaviour test suite on a dependency-free minimal DOM shim.
 
-[0.1.0]: https://github.com/YG/dsh-model-menu-collapse/releases/tag/v0.1.0
+[0.1.0]: https://github.com/nf102/dsh-model-menu-collapse/releases/tag/v0.1.0
