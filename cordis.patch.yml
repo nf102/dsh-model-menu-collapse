@@ -1,0 +1,5 @@
+# Bundle patch for dsh-model-menu-collapse: one insert row. Later profile layers
+# address it by id and can disable it in place.
+- insert:
+    - id: model-menu-collapse
+      name: dsh-model-menu-collapse
