@@ -19,18 +19,42 @@
 
 ## 安装
 
-前提：dsh 版本 `>=0.2.1-rc.1 <0.3.0`，profile 为 `desktop` 或 `web`。
+需要 Node.js 22.12.0 或以上；包声明 DSH `>=0.2.1-rc.1 <0.3.0`，本机加载与原生会话流程验证使用 DSH 0.2.2-rc.5。其他版本尚未逐一验证。
 
-### 方式一：从 GitHub 装（推荐）
+本插件是一个 **bundle**：`package.json` 里声明了 `dsh.bundle.patch`，所以只要它出现在 profile 的依赖里，dsh 会在下次启动时自动把它加入 `dsh.profile.bundles` 并应用补丁——**不需要手改 `cordis.patch.yml`**。
 
-在 profile 目录里把它加进依赖（profile 路径一般是 `~/.dsh/profiles/desktop`）：
+### 推荐：安装打包好的 .tgz
+
+从 [Releases](https://github.com/nf102/dsh-model-menu-collapse/releases/tag/v0.1.0) 下载 `dsh-model-menu-collapse-0.1.0.tgz`；也可以自己在源码目录执行 `pnpm pack` 生成。把下面的示例路径替换为实际文件的绝对路径，在能运行 dsh 的终端中执行：
+
+```bash
+dsh plugin --profile desktop add "C:\path\to\dsh-model-menu-collapse-0.1.0.tgz"
+```
+
+### 开发时：安装本地源码目录
+
+```bash
+dsh plugin --profile desktop add "C:\path\to\dsh-model-menu-collapse"
+```
+
+源码目录安装通常使用链接，**安装后必须保留该目录**——删掉源码 dsh 就起不来。
+
+### 也可以：从 Git 仓库装
+
+```bash
+dsh plugin --profile desktop add "https://github.com/nf102/dsh-model-menu-collapse.git"
+```
+
+`dsh plugin` 会把参数转发给 profile 目录的包管理器，所以下面这条等价：
 
 ```bash
 cd ~/.dsh/profiles/desktop
-pnpm add https://github.com/<你的用户名>/dsh-model-menu-collapse.git
+pnpm add https://github.com/nf102/dsh-model-menu-collapse.git
 ```
 
-然后在同一个目录的 `cordis.patch.yml` 末尾追加：
+### 方式四：手工拷进 profile
+
+不想动包管理器时，把整个包目录拷到 `~/.dsh/profiles/desktop/node_modules/dsh-model-menu-collapse`。这种方式不会自动登记 bundle，需要在同目录 `cordis.patch.yml` 末尾自己追加：
 
 ```yaml
 - insert:
@@ -38,35 +62,38 @@ pnpm add https://github.com/<你的用户名>/dsh-model-menu-collapse.git
       name: dsh-model-menu-collapse
 ```
 
-### 方式二：本地目录（改代码时用）
-
-```bash
-cd ~/.dsh/profiles/desktop
-pnpm add file:/绝对路径/dsh-model-menu-collapse
-```
-
-`cordis.patch.yml` 同上。
-
-### 方式三：手工拷进 profile
-
-把整个包目录拷到 `~/.dsh/profiles/desktop/node_modules/dsh-model-menu-collapse`，再按上面的 `cordis.patch.yml` 加一行。适合不想动 pnpm 的场景。
-
 ### 生效
 
-- **刷新页面**（Ctrl+R 或 Cmd+R）即可看到开关。
-- 若没变化，完全退出并重启 dsh：profile 的 patch 层在启动时装配。
+安装完成后**重启 DSH**；修改客户端代码后同样需要重启。安装到其他 profile 时，请相应替换命令里的 `desktop`。
+
+DSH 的 bundle 与 profile 安装机制见官方打包安装文档。
 
 ## 卸载
 
-1. 从 `cordis.patch.yml` 里删掉那三行 `insert`。
-2. `pnpm remove dsh-model-menu-collapse`，或直接删掉 `node_modules/dsh-model-menu-collapse` 目录。
-3. 清掉遗留状态（可选）：
+按安装方式选一条：
+
+```bash
+dsh plugin --profile desktop remove dsh-model-menu-collapse
+```
+
+或
+
+```bash
+cd ~/.dsh/profiles/desktop
+pnpm remove dsh-model-menu-collapse
+```
+
+移除后 dsh 会把它从 `dsh.profile.bundles` 里摘掉（依赖驱动的 bundle 条目在包消失时自动清理），重启 DSH 生效。
+
+手工拷进 profile 的那种，除了删目录，还要自己删掉 `cordis.patch.yml` 里那三行 `insert`。
+
+清掉遗留状态（可选）：
 
 ```js
 localStorage.removeItem('dsh-model-menu-collapse:folded')
 ```
 
-只想暂时关掉、不想卸载：在 `cordis.patch.yml` 的那一行加 `disabled: true`。
+只想暂时关掉、不想卸载：在 `cordis.patch.yml` 里对它那行加 `disabled: true`。
 
 ## 工作原理
 

@@ -16,3 +16,6 @@ Thumbs.db
 # Local experiments
 *.local.*
 .tmp/
+
+# Packed release assets
+*.tgz
